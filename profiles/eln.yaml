@@ -1,0 +1,38 @@
+name: eln
+description: "Fedora ELN (Enterprise Linux Next)"
+
+defaults:
+  arch: x86_64
+  edition: baseos
+  version: latest
+  mirror: odcs
+
+extra_args:
+  - name: "--dvd"
+    action: store_true
+    help: "Download DVD iso instead of boot netinst"
+    sets: {media_type: dvd}
+
+mirrors:
+  dl:
+    url: "https://dl.fedoraproject.org/pub"
+  odcs:
+    url: "https://odcs.fedoraproject.org/composes"
+
+editions:
+  baseos:
+    aliases: [default, base]
+    edition_dir: BaseOS
+    media: iso
+    media_type: boot
+    edition_name: eln
+
+url_rules:
+  - name: eln
+    match_version: "*"
+    url_path: "production/latest-Fedora-ELN/compose/BaseOS/{arch}/iso/"
+    file_pattern: "Fedora-eln-.*{arch}-.*\\.iso$"
+
+checksum:
+  algorithm: sha256
+  file_pattern: ".*CHECKSUM$"

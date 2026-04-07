@@ -1,0 +1,207 @@
+name: fedora
+description: "Fedora Linux images"
+
+defaults:
+  arch: x86_64
+  edition: workstation
+  mirror: download
+
+extra_args:
+  - name: "--dvd"
+    action: store_true
+    help: "Download DVD iso instead of netinst (for server/everything)"
+    sets: {media_type: dvd}
+
+mirrors:
+  download:
+    url: "https://download.fedoraproject.org/pub"
+  dl:
+    url: "https://dl.fedoraproject.org/pub"
+
+editions:
+  workstation:
+    aliases: [ws, gnome]
+    edition_dir: Workstation
+    media: iso
+    media_type: Live
+    edition_name: Workstation
+  server:
+    edition_dir: Server
+    media: iso
+    media_type: netinst
+    edition_name: Server
+  kde:
+    edition_dir: KDE
+    media: iso
+    media_type: Live
+    edition_name: KDE-Desktop
+  cloud:
+    aliases: [qcow2, cloud-qcow2]
+    edition_dir: Cloud
+    media: images
+    media_type: Base-Generic
+    edition_name: Cloud
+  server-qcow2:
+    aliases: [server-guest]
+    edition_dir: Server
+    media: images
+    media_type: Guest-Generic
+    edition_name: Server
+  container:
+    edition_dir: Container
+    media: images
+    media_type: Base-Generic
+    edition_name: Container
+  everything:
+    edition_dir: Everything
+    media: iso
+    media_type: netinst
+    edition_name: Everything
+  silverblue:
+    aliases: [sb]
+    edition_dir: Silverblue
+    media: iso
+    media_type: ostree
+    edition_name: Silverblue
+  kinoite:
+    edition_dir: Kinoite
+    media: iso
+    media_type: ostree
+    edition_name: Kinoite
+  cosmic-atomic:
+    edition_dir: COSMIC-Atomic
+    media: iso
+    media_type: ostree
+    edition_name: COSMIC-Atomic
+  onyx:
+    edition_dir: Onyx
+    media: iso
+    media_type: ostree
+    edition_name: Onyx
+  sericea:
+    edition_dir: Sericea
+    media: iso
+    media_type: ostree
+    edition_name: Sericea
+  iot:
+    edition_dir: IoT
+    media: iso
+    media_type: ostree
+    edition_name: IoT
+  budgie:
+    edition_dir: Spins
+    media: iso
+    media_type: Live
+    edition_name: Budgie
+  cinnamon:
+    edition_dir: Spins
+    media: iso
+    media_type: Live
+    edition_name: Cinnamon
+  cosmic:
+    edition_dir: Spins
+    media: iso
+    media_type: Live
+    edition_name: COSMIC
+  i3:
+    edition_dir: Spins
+    media: iso
+    media_type: Live
+    edition_name: i3
+  kde-mobile:
+    edition_dir: Spins
+    media: iso
+    media_type: Live
+    edition_name: KDE-Mobile
+  lxde:
+    edition_dir: Spins
+    media: iso
+    media_type: Live
+    edition_name: LXDE
+  lxqt:
+    edition_dir: Spins
+    media: iso
+    media_type: Live
+    edition_name: LXQt
+  mate:
+    edition_dir: Spins
+    media: iso
+    media_type: Live
+    edition_name: MATE_Compiz
+  miraclewm:
+    edition_dir: Spins
+    media: iso
+    media_type: Live
+    edition_name: Miracle
+  soas:
+    aliases: [sugar]
+    edition_dir: Spins
+    media: iso
+    media_type: Live
+    edition_name: SoaS
+  sway:
+    edition_dir: Spins
+    media: iso
+    media_type: Live
+    edition_name: Sway
+  xfce:
+    edition_dir: Spins
+    media: iso
+    media_type: Live
+    edition_name: Xfce
+
+url_rules:
+  - name: rawhide-iot
+    match_version: "rawhide"
+    match:
+      edition_key: iot
+    mirror: dl
+    url_path: "alt/iot/rawhide/{edition_dir}/{arch}/{media}/"
+    file_pattern: "Fedora-{edition_name}-{media_type}-.*Rawhide.*\\.iso$"
+
+  - name: rawhide
+    match_version: "rawhide"
+    url_path: "fedora/linux/development/rawhide/{edition_dir}/{arch}/{media}/"
+    file_pattern: "Fedora-{edition_name}-{media_type}-.*Rawhide.*\\.iso$"
+
+  - name: respin
+    match_version: "respin"
+    mirror: dl
+    url_path: "alt/live-respins/"
+    file_pattern: "F[0-9]+-.*-{arch}-LIVE.*\\.iso$"
+
+  - name: rawhide-images
+    match_version: "rawhide"
+    match:
+      media: images
+    url_path: "fedora/linux/development/rawhide/{edition_dir}/{arch}/{media}/"
+    file_pattern: "Fedora-{edition_name}-{media_type}-.*Rawhide.*\\.{arch}\\.qcow2$"
+
+  - name: release-iot
+    match_version: "*"
+    match:
+      edition_key: iot
+    mirror: dl
+    url_paths:
+      - "alt/iot/{version}/{edition_dir}/{arch}/{media}/"
+    file_pattern: "Fedora-{edition_name}-{media_type}-.*{version}.*\\.iso$"
+
+  - name: release-images
+    match_version: "*"
+    match:
+      media: images
+    url_paths:
+      - "fedora/linux/releases/{version}/{edition_dir}/{arch}/{media}/"
+      - "fedora/linux/development/{version}/{edition_dir}/{arch}/{media}/"
+    file_pattern: "Fedora-{edition_name}-{media_type}-.*{version}.*\\.{arch}\\.qcow2$"
+
+  - name: release
+    match_version: "*"
+    url_paths:
+      - "fedora/linux/releases/{version}/{edition_dir}/{arch}/{media}/"
+      - "fedora/linux/development/{version}/{edition_dir}/{arch}/{media}/"
+    file_pattern: "Fedora-{edition_name}-{media_type}-.*{version}.*\\.iso$"
+
+checksum:
+  algorithm: sha256
+  file_pattern: ".*-CHECKSUM$"

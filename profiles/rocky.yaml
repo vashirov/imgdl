@@ -1,0 +1,85 @@
+name: rocky
+description: "Rocky Linux images"
+
+defaults:
+  arch: x86_64
+  edition: boot
+  mirror: download
+
+mirrors:
+  download:
+    url: "https://download.rockylinux.org/pub/rocky"
+
+editions:
+  boot:
+    aliases: [default, netinst]
+    edition_dir: isos
+    media_type: boot
+    edition_name: ""
+  dvd:
+    edition_dir: isos
+    media_type: dvd
+    edition_name: ""
+  minimal:
+    aliases: [min]
+    edition_dir: isos
+    media_type: minimal
+    edition_name: ""
+  cloud:
+    aliases: [qcow2, genericcloud]
+    edition_dir: images
+    media_type: GenericCloud-Base
+    edition_name: ""
+  workstation:
+    aliases: [ws, gnome]
+    edition_dir: live
+    media_type: Workstation
+    edition_name: ""
+  workstation-lite:
+    aliases: [ws-lite]
+    edition_dir: live
+    media_type: Workstation-Lite
+    edition_name: ""
+  kde:
+    edition_dir: live
+    media_type: KDE
+    edition_name: ""
+  cinnamon:
+    edition_dir: live
+    media_type: Cinnamon
+    edition_name: ""
+  mate:
+    edition_dir: live
+    media_type: MATE
+    edition_name: ""
+  xfce:
+    edition_dir: live
+    media_type: XFCE
+    edition_name: ""
+
+url_rules:
+  # Cloud/qcow2 images
+  - name: cloud
+    match_version: "*"
+    match:
+      edition_dir: images
+    url_path: "{version}/{edition_dir}/{arch}/"
+    file_pattern: "Rocky-{version}[.-].*{media_type}.*\\.{arch}\\.qcow2$"
+
+  # Live images
+  - name: live
+    match_version: "*"
+    match:
+      edition_dir: live
+    url_path: "{version}/{edition_dir}/{arch}/"
+    file_pattern: "Rocky-{version}[.-].*{media_type}.*{arch}.*\\.iso$"
+
+  # ISO images (boot, dvd, minimal)
+  - name: iso
+    match_version: "*"
+    url_path: "{version}/{edition_dir}/{arch}/"
+    file_pattern: "Rocky-{version}[.-].*{arch}-{media_type}\\.iso$"
+
+checksum:
+  algorithm: sha256
+  file_pattern: "^CHECKSUM$"

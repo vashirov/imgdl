@@ -1,0 +1,103 @@
+name: centos-stream
+description: "CentOS Stream images"
+
+defaults:
+  arch: x86_64
+  edition: baseos
+  mirror: mirror
+
+extra_args:
+  - name: "--dvd"
+    action: store_true
+    help: "Download DVD iso instead of boot netinst"
+    sets: {media_type: dvd}
+  - name: "--compose"
+    choices: [production, test, development]
+    default: production
+    help: "CentOS Stream compose channel (for stream-8)"
+    metavar: CHANNEL
+
+mirrors:
+  mirror:
+    url: "https://mirror.stream.centos.org"
+  composes:
+    url: "https://composes.stream.centos.org"
+  odcs:
+    url: "https://odcs.stream.centos.org"
+  cloud:
+    url: "https://cloud.centos.org/centos"
+
+editions:
+  baseos:
+    aliases: [default, base]
+    edition_dir: BaseOS
+    media: iso
+    media_type: boot
+    edition_name: ""
+  gnome:
+    aliases: [workstation]
+    edition_dir: ""
+    media: ""
+    media_type: Live
+    edition_name: GNOME
+  kde:
+    edition_dir: ""
+    media: ""
+    media_type: Live
+    edition_name: KDE
+  cloud:
+    aliases: [qcow2, genericcloud]
+    edition_dir: cloud
+    media: images
+    media_type: GenericCloud
+    edition_name: ""
+
+url_rules:
+  - name: stream-cloud
+    match_version: "*"
+    match:
+      edition_dir: cloud
+    mirror: cloud
+    url_path: "{version}-stream/{arch}/images/"
+    file_pattern: "CentOS-Stream-{media_type}-{version}-.*\\.{arch}\\.qcow2$"
+
+  - name: stream-8
+    match_version: "8"
+    mirror: odcs
+    url_path: "stream-8/{compose}/latest-CentOS-Stream/compose/BaseOS/{arch}/iso/"
+    file_pattern: "CentOS-Stream-8-.*{arch}-.*\\.iso$"
+
+  - name: stream-9-live
+    match_version: "9"
+    match:
+      media_type: Live
+    mirror: composes
+    url_path: "SIGs/9-stream/altimages/images/live/{arch}/"
+    file_pattern: "CentOS-Stream-Image-{edition_name}-Live\\.{arch}-9-.*\\.iso$"
+
+  - name: stream-9
+    match_version: "9"
+    url_path: "9-stream/BaseOS/{arch}/iso/"
+    file_pattern: "CentOS-Stream-9-.*{arch}-.*\\.iso$"
+
+  - name: stream-10-live
+    match_version: "10"
+    match:
+      media_type: Live
+    mirror: composes
+    url_path: "SIGs/10-stream/altimages/images/live/{arch}/"
+    file_pattern: "CentOS-Stream-Image-{edition_name}-Live\\.{arch}-10-.*\\.iso$"
+
+  - name: stream-10
+    match_version: "10"
+    url_path: "10-stream/BaseOS/{arch}/iso/"
+    file_pattern: "CentOS-Stream-10-.*{arch}-.*\\.iso$"
+
+  - name: stream-generic
+    match_version: "*"
+    url_path: "{version}-stream/BaseOS/{arch}/iso/"
+    file_pattern: "CentOS-Stream-{version}-.*{arch}-.*\\.iso$"
+
+checksum:
+  algorithm: sha256
+  file_pattern: ".*CHECKSUM$"

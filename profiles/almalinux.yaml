@@ -1,0 +1,70 @@
+name: almalinux
+description: "AlmaLinux OS images"
+
+defaults:
+  arch: x86_64
+  edition: boot
+  mirror: repo
+
+mirrors:
+  repo:
+    url: "https://repo.almalinux.org/almalinux"
+
+editions:
+  boot:
+    aliases: [default, netinst]
+    edition_dir: isos
+    media_type: boot
+    edition_name: ""
+  dvd:
+    edition_dir: isos
+    media_type: dvd
+    edition_name: ""
+  minimal:
+    aliases: [min]
+    edition_dir: isos
+    media_type: minimal
+    edition_name: ""
+  gnome:
+    aliases: [workstation]
+    edition_dir: live
+    media_type: Live-GNOME
+    edition_name: ""
+  gnome-mini:
+    edition_dir: live
+    media_type: Live-GNOME-Mini
+    edition_name: ""
+  kde:
+    edition_dir: live
+    media_type: Live-KDE
+    edition_name: ""
+  mate:
+    edition_dir: live
+    media_type: Live-MATE
+    edition_name: ""
+  xfce:
+    edition_dir: live
+    media_type: Live-XFCE
+    edition_name: ""
+  cloud:
+    aliases: [qcow2, genericcloud]
+    edition_dir: cloud
+    media_type: GenericCloud
+    edition_name: ""
+
+url_rules:
+  - name: cloud
+    match_version: "*"
+    match:
+      edition_dir: cloud
+    url_path: "{version}/{edition_dir}/{arch}/images/"
+    file_pattern: "AlmaLinux-{version}[.-].*{media_type}.*\\.{arch}\\.qcow2$"
+
+  - name: versioned
+    match_version: "*"
+    url_path: "{version}/{edition_dir}/{arch}/"
+    file_pattern: "AlmaLinux-{version}[.-].*{arch}-{media_type}\\.iso$"
+
+checksum:
+  algorithm: sha256
+  file_pattern: "^CHECKSUM$"
